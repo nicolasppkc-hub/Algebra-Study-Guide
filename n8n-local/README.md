@@ -41,14 +41,16 @@ docker compose pull && docker compose up -d
 
 ### On Windows
 
-Use the same commands, but run them from **PowerShell** or **WSL2**. `setup.sh` is a
-bash script, so in PowerShell either run it under WSL, or do it by hand:
+`setup.sh` is a bash script, so use the PowerShell equivalent instead. Start Docker
+Desktop first, then from this folder:
 
 ```powershell
-Copy-Item .env.example .env
-# put any 64-character hex string in N8N_ENCRYPTION_KEY, then:
-docker compose up -d
+powershell -ExecutionPolicy Bypass -File .\setup.ps1
 ```
+
+The `-ExecutionPolicy Bypass` applies to that one invocation only — it does not change
+any setting on your machine. Everything after this point (`docker compose up -d`,
+`logs`, `pull`) is identical on Windows.
 
 ## Option B — Try it without installing anything
 
